@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hakka-glimmer
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_PATH
+        value: /var/data/hakka_glimmer.db
+      - key: GOHAKKA_API_URL
+        sync: false
+      - key: GOHAKKA_API_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: hakka-glimmer-data
+      mountPath: /var/data
+      sizeGB: 1
